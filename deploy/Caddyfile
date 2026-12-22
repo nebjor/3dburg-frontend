@@ -31,9 +31,9 @@ www.{$SITE_ADDRESS} {
 	# The admin panel lives on its own host so its browser session is separate from the shop's.
 	redir /admin* https://admin.{$SITE_ADDRESS}/ permanent
 
-	# API and its contract go to Spring; everything else is rendered by the Angular server.
-	@backend path /api/* /v3/api-docs /v3/api-docs/* /api-docs /api-docs/* /swagger-ui/*
-	handle @backend {
+	# The API goes to Spring; everything else is rendered by the Angular server. The API contract
+	# (/v3/api-docs, /api-docs, /swagger-ui) is not routed: production does not publish it.
+	handle /api/* {
 		reverse_proxy slicer-engine:8080
 	}
 

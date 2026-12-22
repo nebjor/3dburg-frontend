@@ -58,7 +58,11 @@ services:
       PUBLIC_BASE_URL: https://${SITE_ADDRESS:-3dburg.ch}
       # Caddy overwrites X-Forwarded-For, so the rate limiter may trust it.
       RATE_LIMIT_TRUST_FORWARDED_HEADERS: "true"
-      SWAGGER_UI_ENABLED: ${SWAGGER_UI_ENABLED:-false}
+      # The API contract (/v3/api-docs) and its browsable UI are development tools. Production
+      # serves neither, so the admin routes are not listed for everyone; Caddy does not route
+      # them either. Fixed here on purpose: a line in .env cannot switch them back on.
+      SPRINGDOC_API_DOCS_ENABLED: "false"
+      SWAGGER_UI_ENABLED: "false"
     volumes:
       - order_files:/data/order-files
     depends_on:
