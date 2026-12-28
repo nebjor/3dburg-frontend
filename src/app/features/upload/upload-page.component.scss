@@ -1,44 +1,24 @@
-.upload-page {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 2rem 1rem 4rem;
-    color: var(--text-200);
-    font-family: 'Courier New', 'Lucida Console', monospace;
+.post-upload-layout {
+    display: grid;
+    gap: 1.25rem;
 
-    .post-upload-layout {
-        display: grid;
-        gap: 1.25rem;
-
-        @media (min-width: 1024px) {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            align-items: start;
-        }
+    @media (min-width: 1024px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
     }
 }
 
-.upload-header {
-    margin-bottom: 1.5rem;
+.subtext {
+    margin: 0.8rem 0 0;
+    color: var(--text-300);
+    line-height: 1.5;
+    max-width: 60ch;
+}
 
-    .kicker {
-        color: var(--accent-300);
-        letter-spacing: 0.2rem;
-        font-size: 0.75rem;
-        margin: 0 0 0.5rem;
-    }
-
-    h1 {
-        margin: 0;
-        font-size: clamp(1.8rem, 3vw, 2.8rem);
-        color: var(--text-100);
-        text-transform: uppercase;
-    }
-
-    .subtext {
-        margin: 0.8rem 0 0;
-        color: var(--text-300);
-        line-height: 1.5;
-        max-width: 60ch;
-    }
+.order-card h2 {
+    margin: 0;
+    color: var(--text-100);
+    font-size: 1.25rem;
 }
 
 // 1 Upload, 2 Konfiguration, 3 Preis: the current one is lit, the ones behind are ticked.
@@ -51,8 +31,6 @@
     list-style: none;
     counter-reset: step;
     font-size: 0.8rem;
-    letter-spacing: 0.08rem;
-    text-transform: uppercase;
     color: var(--text-300);
 
     li {
@@ -115,7 +93,7 @@
     position: relative;
     display: block;
     border: 1px solid var(--border-700);
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     background: linear-gradient(180deg, var(--surface-800), var(--bg-900));
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 14px 40px rgba(0, 0, 0, 0.32);
     cursor: pointer;
@@ -126,7 +104,7 @@
         position: absolute;
         inset: 14px;
         border: 2px dashed var(--border-650);
-        border-radius: 10px;
+        border-radius: var(--radius-button);
         pointer-events: none;
     }
 
@@ -166,7 +144,6 @@
         margin: 0;
         color: var(--accent-450);
         font-size: 1.6rem;
-        letter-spacing: 0.12rem;
         text-shadow: 0 0 16px rgba(85, 177, 145, 0.28);
     }
 
@@ -183,19 +160,14 @@
     }
 }
 
-.error {
-    margin: 0.8rem 0 0;
-    color: #d99898;
-}
-
 .preview-card,
 .order-card {
     margin: 0;
     padding: 1rem;
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     border: 1px solid var(--border-700);
-    background: linear-gradient(180deg, rgba(19, 39, 58, 0.92), rgba(11, 24, 36, 0.95));
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    background: var(--card-background);
+    box-shadow: var(--card-shadow);
 }
 
 .viewer-shell {
@@ -215,7 +187,7 @@
     z-index: 2;
     padding: 0.75rem;
     border: 1px solid var(--border-650);
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     background: rgba(8, 20, 32, 0.82);
     backdrop-filter: blur(2px);
 
@@ -308,14 +280,6 @@
     }
 }
 
-.order-card h2 {
-    margin: 0;
-    color: var(--text-100);
-    text-transform: uppercase;
-    font-size: 1.15rem;
-    letter-spacing: 0.08rem;
-}
-
 .cart-note {
     margin: 0.9rem 0 0;
     color: var(--accent-300);
@@ -328,7 +292,8 @@
     gap: 0.85rem;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 
-    label {
+    // Direct children only: the colour swatches are labels too and lay themselves out.
+    > label {
         display: grid;
         gap: 0.4rem;
         font-size: 0.85rem;
@@ -338,19 +303,19 @@
     select,
     input {
         border: 1px solid var(--border-650);
-        border-radius: 8px;
-        background: #0d2232;
+        border-radius: var(--radius-control);
+        background: var(--control-background);
         color: var(--text-100);
         padding: 0.62rem 0.75rem;
         font: inherit;
     }
 
     input.invalid {
-        border-color: #d99898;
+        border-color: var(--danger);
     }
 
     .field-error {
-        color: #d99898;
+        color: var(--danger);
         font-size: 0.8rem;
     }
 }
@@ -390,7 +355,7 @@
     padding: 0.4rem 0.7rem 0.4rem 0.45rem;
     border: 1px solid var(--border-650);
     border-radius: 999px;
-    background: #0d2232;
+    background: var(--control-background);
     color: var(--text-100);
     font-size: 0.85rem;
     cursor: pointer;
@@ -457,29 +422,13 @@
 }
 
 .status-error {
-    color: #d99898;
-}
-
-.spinner {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid rgba(140, 200, 179, 0.25);
-    border-top-color: var(--accent-300);
-    animation: spinnerTurn 800ms linear infinite;
-    flex: none;
-}
-
-@keyframes spinnerTurn {
-    to {
-        transform: rotate(360deg);
-    }
+    color: var(--danger);
 }
 
 .retry-btn {
     margin-top: 0.5rem;
     border: 1px solid var(--border-650);
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     padding: 0.45rem 0.8rem;
     background: transparent;
     color: var(--text-100);
@@ -490,30 +439,6 @@
     &:hover,
     &:focus-visible {
         border-color: var(--accent-300);
-    }
-}
-
-.order-btn {
-    margin-top: 0.75rem;
-    width: 100%;
-    border: 1px solid #47755f;
-    border-radius: 10px;
-    padding: 0.8rem 1rem;
-    background: linear-gradient(180deg, var(--accent-450), var(--accent-500));
-    color: #082315;
-    text-transform: uppercase;
-    letter-spacing: 0.08rem;
-    font: inherit;
-    cursor: pointer;
-
-    &:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--accent-300);
-        outline-offset: 2px;
     }
 }
 
@@ -551,25 +476,9 @@
     background: linear-gradient(180deg, rgba(19, 39, 58, 0.98), rgba(11, 24, 36, 0.99));
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     color: var(--text-200);
-    font-family: 'Courier New', 'Lucida Console', monospace;
 
     &:focus {
         outline: none;
-    }
-
-    .kicker {
-        margin: 0 0 0.35rem;
-        color: var(--accent-300);
-        letter-spacing: 0.2rem;
-        font-size: 0.75rem;
-    }
-
-    h2 {
-        margin: 0;
-        color: var(--text-100);
-        font-size: 1.4rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06rem;
     }
 
     .loading-file {
@@ -588,10 +497,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .spinner {
-        animation-duration: 2s;
-    }
-
     // No sweeping segment: the full track pulses gently instead.
     .loading-track.indeterminate .loading-fill {
         width: 100%;
@@ -599,7 +504,6 @@
     }
 
     .quote-phase .phase-text,
-    .overlay,
     .order-card-animated {
         animation: none;
     }

@@ -16,7 +16,7 @@ app-order-status-timeline {
 
 .pay-now {
     padding: 0.9rem;
-    border-radius: 10px;
+    border-radius: var(--radius-button);
     border: 1px solid var(--accent-300);
     background: rgba(12, 28, 42, 0.75);
 
@@ -41,7 +41,7 @@ app-order-status-timeline {
         padding: 0.45rem 0.5rem;
         text-align: left;
         vertical-align: top;
-        border-bottom: 1px dashed rgba(53, 84, 107, 0.6);
+        border-bottom: var(--divider);
     }
 
     th {

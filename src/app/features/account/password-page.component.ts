@@ -30,7 +30,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
     selector: 'app-password-page',
     imports: [ReactiveFormsModule, TranslatePipe],
     templateUrl: './password-page.component.html',
-    styleUrls: ['../../shared/styles/customer-page.scss', './password-page.component.scss'],
+    styleUrl: './password-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PasswordPageComponent {

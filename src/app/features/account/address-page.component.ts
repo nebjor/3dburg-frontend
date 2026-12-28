@@ -17,7 +17,6 @@ import { AccountService, describeAccountError } from '@core/account/account.serv
     selector: 'app-address-page',
     imports: [ReactiveFormsModule, TranslatePipe],
     templateUrl: './address-page.component.html',
-    styleUrls: ['../../shared/styles/customer-page.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AddressPageComponent {
