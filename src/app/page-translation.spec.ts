@@ -36,7 +36,7 @@ describe('translated pages follow the language switch', () => {
         await fixture.whenStable();
 
         expect(root.querySelector('h1')?.textContent?.trim()).toBe('3D printing from Winterthur');
-        expect(root.querySelector('img[src="/zhaw-logo.png"]')?.getAttribute('alt')).toBe('ZHAW Zurich University of Applied Sciences');
+        expect(root.querySelector('img[src="/zhaw-logo.webp"]')?.getAttribute('alt')).toBe('ZHAW Zurich University of Applied Sciences');
         expect(root.textContent).toContain('Bambu Lab A1');
         expect(root.querySelector('a[href="mailto:info@3dburg.ch"]')).not.toBeNull();
     });
