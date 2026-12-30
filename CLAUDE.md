@@ -37,7 +37,7 @@ and decisions. Read an ADR before changing what it decided.
   WebGL, `window`) runs after the first render (`afterNextRender`) and is guarded for SSR.
 - `src/app` has four layers: `core/` (app-wide singletons: api types, config, i18n, seo, routing,
   quote, order, account, cart), `layout/` (header, footer), `shared/` (reusable UI such as the
-  model viewer, shared style sheets) and `features/` (one folder per routed area, grouped by
+  model viewer, the legal page sheet) and `features/` (one folder per routed area, grouped by
   feature).
 - Import direction: `features` may use `core`, `layout` and `shared`; `layout` and `shared` use
   only `core`; `core` imports none of the other three; no feature imports another feature (a
@@ -50,6 +50,9 @@ and decisions. Read an ADR before changing what it decided.
   `/api/quotes/options`, generated types), never from literals in templates.
 - Customer-facing pages are page content, not modal dialogs. Steps replace content inside the
   page; header and footer stay.
+- Design values (colours, font, radii, shadows) live once in `src/styles/_tokens.scss`, the shared
+  look of cards, forms and buttons in `src/styles/_customer-page.scss`. Component sheets use them
+  and never repeat a literal or a shared rule.
 - Per-component style budget is 10 kB (warning). Split a component instead of raising it.
 
 ## Tests

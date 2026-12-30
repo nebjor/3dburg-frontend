@@ -5,7 +5,6 @@
     max-width: 100%;
     scroll-margin-top: 96px; // below the sticky header
     color: var(--text-200);
-    font-family: 'Courier New', 'Lucida Console', monospace;
 
     &:focus {
         outline: none;
@@ -30,28 +29,11 @@
     }
 }
 
-.panel-header {
-    .kicker {
-        margin: 0 0 0.35rem;
-        color: var(--accent-300);
-        letter-spacing: 0.2rem;
-        font-size: 0.75rem;
-    }
-
-    h2 {
-        margin: 0;
-        color: var(--text-100);
-        font-size: 1.4rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06rem;
-    }
-
-    .file-name {
-        margin: 0.35rem 0 0;
-        color: var(--text-300);
-        font-size: 0.9rem;
-        overflow-wrap: anywhere;
-    }
+.file-name {
+    margin: 0.35rem 0 0;
+    color: var(--text-300);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
 }
 
 .price {
@@ -66,8 +48,6 @@
     .price-label {
         color: var(--text-300);
         font-size: 0.8rem;
-        letter-spacing: 0.1rem;
-        text-transform: uppercase;
     }
 
     .price-value {
@@ -90,14 +70,12 @@
 
     div {
         padding: 0.45rem 0;
-        border-bottom: 1px dashed rgba(53, 84, 107, 0.6);
+        border-bottom: var(--divider);
     }
 
     dt {
         color: var(--text-300);
         font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06rem;
     }
 
     dd {
@@ -112,17 +90,6 @@
     }
 }
 
-.swatch-dot {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    margin-right: 0.3rem;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
-    vertical-align: -1px;
-}
-
 .details {
     margin: 0.9rem 0 0;
     color: var(--text-300);
@@ -133,7 +100,7 @@
 .manifold-note {
     margin: 0.9rem 0 0;
     padding: 0.6rem 0.75rem;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     border: 1px solid rgba(224, 180, 87, 0.6);
     background: rgba(224, 180, 87, 0.1);
     color: #e8c77a;
@@ -182,42 +149,6 @@
     }
 }
 
-.order-btn {
-    box-sizing: border-box;
-    width: 100%;
-    border: 1px solid #47755f;
-    border-radius: 10px;
-    padding: 0.8rem 1rem;
-    background: linear-gradient(180deg, var(--accent-450), var(--accent-500));
-    color: #082315;
-    text-transform: uppercase;
-    letter-spacing: 0.08rem;
-    font: inherit;
-    cursor: pointer;
-
-    &:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--accent-300);
-        outline-offset: 2px;
-    }
-}
-
-.ghost-btn {
-    background: transparent;
-    border-color: var(--border-650);
-    color: var(--text-100);
-}
-
-.link-btn {
-    display: block;
-    text-decoration: none;
-    text-align: center;
-}
-
 .cart-note {
     margin: 0.75rem 0 0;
     color: var(--accent-300);
@@ -231,7 +162,7 @@
 .cart-added {
     margin-top: 1.25rem;
     padding: 0.9rem;
-    border-radius: 10px;
+    border-radius: var(--radius-button);
     border: 1px solid var(--accent-300);
     background: rgba(12, 28, 42, 0.75);
 
@@ -245,8 +176,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    .overlay,
     .panel {
         animation: none;
     }

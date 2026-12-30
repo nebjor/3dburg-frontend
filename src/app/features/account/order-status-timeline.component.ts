@@ -84,7 +84,7 @@ import { OrderStatus } from '@core/order/order.models';
             height: 16px;
             border-radius: 50%;
             border: 2px solid var(--border-650);
-            background: #0d2232;
+            background: var(--control-background);
             box-sizing: border-box;
         }
 
@@ -109,8 +109,8 @@ import { OrderStatus } from '@core/order/order.models';
             display: inline-block;
             padding: 0.4rem 0.8rem;
             border-radius: 999px;
-            border: 1px solid #d99898;
-            color: #d99898;
+            border: 1px solid var(--danger);
+            color: var(--danger);
             font-size: 0.85rem;
         }
     `,

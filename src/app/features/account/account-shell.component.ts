@@ -19,7 +19,7 @@ type ShellState = 'loading' | 'ready';
     selector: 'app-account-shell',
     imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe],
     templateUrl: './account-shell.component.html',
-    styleUrls: ['../../shared/styles/customer-page.scss', './account-shell.component.scss'],
+    styleUrl: './account-shell.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AccountShellComponent {

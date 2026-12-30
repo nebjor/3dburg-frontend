@@ -1,0 +1,330 @@
+/*
+ * The look every customer page shares: header, cards, forms, buttons, price lists, messages.
+ * Loaded once, globally. A page needs `class="customer-page"` on its root and keeps only what
+ * is special about it in its own sheet. `:where()` keeps the specificity at one class, so a
+ * component rule always wins. The admin panel has its own denser look and is not affected.
+ */
+
+.customer-page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  color: var(--text-200);
+
+  &.narrow {
+    max-width: 560px;
+  }
+
+  &.embedded {
+    margin: 0;
+    padding: 0;
+
+    &:not(.narrow) {
+      max-width: none;
+    }
+  }
+}
+
+:where(.customer-page) {
+  .page-header {
+    margin-bottom: 1.5rem;
+
+    .kicker {
+      margin: 0 0 0.5rem;
+      color: var(--accent-300);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12rem;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--text-100);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.1;
+    }
+  }
+
+  .card {
+    padding: 1.1rem;
+    border: 1px solid var(--border-700);
+    border-radius: var(--radius-card);
+    background: var(--card-background);
+    box-shadow: var(--card-shadow);
+
+    h2 {
+      margin: 0 0 0.8rem;
+      color: var(--text-100);
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.6rem;
+      color: var(--text-100);
+      font-size: 1rem;
+    }
+  }
+
+  dl.details {
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.3rem 0;
+      border-bottom: var(--divider);
+    }
+
+    dt {
+      color: var(--text-300);
+      font-size: 0.85rem;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--text-100);
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    .total dd {
+      color: var(--accent-300);
+      font-size: 1.05rem;
+    }
+  }
+
+  .item-list {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.4rem 0;
+      border-bottom: var(--divider);
+    }
+
+    .item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--text-100);
+      font-size: 0.9rem;
+    }
+
+    .item-name {
+      overflow-wrap: anywhere;
+    }
+
+    .item-price {
+      white-space: nowrap;
+    }
+
+    .item-config {
+      margin: 0.2rem 0 0;
+      color: var(--text-300);
+      font-size: 0.82rem;
+    }
+  }
+
+  .empty p {
+    margin: 0 0 1rem;
+    color: var(--text-300);
+  }
+
+  .swatch-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 0.3rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    vertical-align: -1px;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--text-100);
+  }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(140, 200, 179, 0.25);
+    border-top-color: var(--accent-300);
+    animation: spinnerTurn 800ms linear infinite;
+    flex: none;
+  }
+
+  .note {
+    margin: 0.75rem 0 0;
+    color: var(--text-300);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .intro {
+    margin: 0 0 1rem;
+    color: var(--text-200);
+    line-height: 1.5;
+  }
+
+  .customer-form {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+    label {
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-200);
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    input,
+    select {
+      border: 1px solid var(--border-650);
+      border-radius: var(--radius-control);
+      background: var(--control-background);
+      color: var(--text-100);
+      padding: 0.62rem 0.75rem;
+      font: inherit;
+
+      &.ng-invalid.ng-touched {
+        border-color: var(--danger);
+      }
+    }
+
+    .order-btn,
+    .error,
+    .success {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .field-error {
+    color: var(--danger);
+    font-size: 0.8rem;
+  }
+
+  .error {
+    margin: 0.75rem 0 0;
+    color: var(--danger);
+  }
+
+  .success {
+    margin: 0.5rem 0 0;
+    color: var(--accent-300);
+    font-size: 0.9rem;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-500);
+    color: var(--accent-300);
+    font-size: 0.75rem;
+    letter-spacing: 0.04rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &.cancelled {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+  }
+
+  .order-btn {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 0.75rem;
+    border: 1px solid var(--button-border);
+    border-radius: var(--radius-button);
+    padding: 0.8rem 1rem;
+    background: var(--button-background);
+    color: var(--button-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-300);
+      outline-offset: 2px;
+    }
+  }
+
+  /* Buttons laid out in a group are spaced by the group. */
+  .actions .order-btn {
+    margin-top: 0;
+  }
+
+  .ghost-btn {
+    background: transparent;
+    border-color: var(--border-650);
+    color: var(--text-100);
+  }
+
+  .danger-btn {
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .link-btn {
+    display: block;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .text-btn {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--accent-300);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}
+
+/* Cards stacked on the page itself; cards inside a grid are spaced by the grid. */
+.customer-page > .card + .card {
+  margin-top: 1.25rem;
+}
+
+@keyframes spinnerTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.customer-page) .spinner {
+    animation-duration: 2s;
+  }
+}

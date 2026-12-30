@@ -3,7 +3,7 @@
     margin: 0 auto;
     padding: 2rem 1rem 4rem;
     color: var(--text-200);
-    font-family: 'Courier New', 'Lucida Console', monospace;
+    font-family: var(--font-body);
 }
 
 .admin-header {
@@ -49,8 +49,8 @@
 
     select {
         border: 1px solid var(--border-650);
-        border-radius: 8px;
-        background: #0d2232;
+        border-radius: var(--radius-control);
+        background: var(--control-background);
         color: var(--text-100);
         padding: 0.45rem 0.6rem;
         font: inherit;
@@ -69,10 +69,10 @@
 
 .card {
     padding: 1rem;
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     border: 1px solid var(--border-700);
-    background: linear-gradient(180deg, rgba(19, 39, 58, 0.92), rgba(11, 24, 36, 0.95));
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    background: var(--card-background);
+    box-shadow: var(--card-shadow);
 
     h2 {
         margin: 0 0 0.8rem;
@@ -98,8 +98,8 @@
 
     input {
         border: 1px solid var(--border-650);
-        border-radius: 8px;
-        background: #0d2232;
+        border-radius: var(--radius-control);
+        background: var(--control-background);
         color: var(--text-100);
         padding: 0.62rem 0.75rem;
         font: inherit;
@@ -108,7 +108,7 @@
 
 .table-wrap {
     overflow-x: auto;
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     border: 1px solid var(--border-700);
     background: rgba(11, 24, 36, 0.85);
 }
@@ -171,12 +171,12 @@
     &.status-approved { border-color: #c6d998; color: #c6d998; }
     &.status-printing { border-color: var(--accent-450); color: var(--accent-450); }
     &.status-shipped { opacity: 0.7; }
-    &.status-cancelled { border-color: #d99898; color: #d99898; }
+    &.status-cancelled { border-color: var(--danger); color: var(--danger); }
 
     &.inspect {
         margin-left: 0.4rem;
-        border-color: #e0b457;
-        color: #e0b457;
+        border-color: var(--warning);
+        color: var(--warning);
         font-size: 0.68rem;
         text-transform: uppercase;
         letter-spacing: 0.04rem;
@@ -184,7 +184,7 @@
 }
 
 .orders tbody tr.needs-inspection td:first-child {
-    box-shadow: inset 3px 0 0 #e0b457;
+    box-shadow: inset 3px 0 0 var(--warning);
 }
 
 .tag {
@@ -197,8 +197,8 @@
     white-space: nowrap;
 
     &.tag-danger {
-        border-color: #d99898;
-        color: #d99898;
+        border-color: var(--danger);
+        color: var(--danger);
     }
 
     &.tag-muted {
@@ -214,7 +214,7 @@
 .warnings {
     margin: 0 0 0.3rem;
     padding-left: 1.1rem;
-    color: #e0b457;
+    color: var(--warning);
     font-size: 0.76rem;
     line-height: 1.45;
 
@@ -280,7 +280,7 @@
         justify-content: space-between;
         gap: 0.75rem;
         padding: 0.3rem 0;
-        border-bottom: 1px dashed rgba(53, 84, 107, 0.6);
+        border-bottom: var(--divider);
     }
 
     dt {
@@ -311,11 +311,11 @@
 
 .order-btn,
 .ghost-btn {
-    border: 1px solid #47755f;
-    border-radius: 10px;
+    border: 1px solid var(--button-border);
+    border-radius: var(--radius-button);
     padding: 0.65rem 0.9rem;
-    background: linear-gradient(180deg, var(--accent-450), var(--accent-500));
-    color: #082315;
+    background: var(--button-background);
+    color: var(--button-text);
     text-transform: uppercase;
     letter-spacing: 0.06rem;
     font: inherit;
@@ -342,7 +342,7 @@
 
 .error {
     margin: 0.8rem 0;
-    color: #d99898;
+    color: var(--danger);
 }
 
 .tabs {
@@ -412,8 +412,8 @@
 
     td.deviates,
     tr.deviates td:first-child {
-        box-shadow: inset 3px 0 0 #e0b457;
-        color: #e0b457;
+        box-shadow: inset 3px 0 0 var(--warning);
+        color: var(--warning);
     }
 }
 
@@ -455,8 +455,8 @@
         }
 
         &.mesh-open {
-            border-color: #d99898;
-            color: #d99898;
+            border-color: var(--danger);
+            color: var(--danger);
         }
 
         &.mesh-unchecked {

@@ -26,7 +26,7 @@ type LoadResult = { orderNumber: string; order: OrderResponse } | { orderNumber:
     selector: 'app-order-detail-page',
     imports: [DatePipe, DecimalPipe, RouterLink, OrderStatusTimelineComponent, TranslatePipe],
     templateUrl: './order-detail-page.component.html',
-    styleUrls: ['../../shared/styles/customer-page.scss', './order-detail-page.component.scss'],
+    styleUrl: './order-detail-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OrderDetailPageComponent {
