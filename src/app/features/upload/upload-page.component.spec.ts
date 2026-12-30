@@ -8,6 +8,7 @@ import { CART_MAX_ITEMS, CartService } from '@core/cart/cart.service';
 import { translateDe } from '@core/i18n/i18n.service';
 import { formatPrintDuration } from '@core/quote/print-duration';
 import { QuoteOptions, QuoteRequestParams, QuoteResponse } from '@core/quote/quote.models';
+import { PendingModelService } from '@core/quote/pending-model.service';
 import { QuoteService, UploadEvent } from '@core/quote/quote.service';
 import {
     PREVIEW_LIMIT_BYTES_3MF,
@@ -135,6 +136,29 @@ describe('UploadPageComponent', () => {
         vi.useRealTimers();
         sessionStorage.clear();
         localStorage.clear();
+    });
+
+    it('starts with the file chosen on the landing page, once', () => {
+        TestBed.inject(PendingModelService).put(new File(['solid'], 'halter.stl'));
+
+        const first = TestBed.createComponent(UploadPageComponent);
+        first.detectChanges();
+        expect(first.componentInstance.selectedFileName()).toBe('halter.stl');
+        expect(uploadModel).toHaveBeenCalledTimes(1);
+
+        const second = TestBed.createComponent(UploadPageComponent);
+        second.detectChanges();
+        expect(second.componentInstance.selectedFileName()).toBe('');
+    });
+
+    it('says which files are allowed when the landing page hands over another type', () => {
+        TestBed.inject(PendingModelService).put(new File(['x'], 'foto.jpg'));
+        const page = TestBed.createComponent(UploadPageComponent);
+        page.detectChanges();
+        page.detectChanges();
+
+        expect((page.nativeElement as HTMLElement).querySelector('[role=alert]')?.textContent).toContain('Nur STL oder 3MF');
+        expect(uploadModel).not.toHaveBeenCalled();
     });
 
     /** Parameters of every quote request for one filament and quality. */

@@ -1,0 +1,45 @@
+:host {
+    display: block;
+    overflow: hidden;
+}
+
+canvas,
+.clouds {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    opacity: 0;
+    transition: opacity 400ms ease;
+
+    &.running {
+        opacity: 1;
+    }
+}
+
+.clouds {
+    inset: -12%;
+    width: auto;
+    height: auto;
+    background:
+        radial-gradient(42% 36% at 30% 34%, rgba(204, 232, 224, 0.5), transparent 70%),
+        radial-gradient(46% 40% at 72% 30%, rgba(85, 177, 145, 0.45), transparent 72%),
+        radial-gradient(50% 44% at 58% 72%, rgba(204, 232, 224, 0.42), transparent 72%),
+        radial-gradient(44% 42% at 18% 78%, rgba(62, 116, 112, 0.7), transparent 74%),
+        var(--bg-850);
+    transition: opacity 400ms ease 200ms;
+    animation: drift 9s ease-in-out infinite alternate;
+
+    &.covered {
+        opacity: 0;
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(3%, -4%, 0) scale(1.12);
+    }
+}

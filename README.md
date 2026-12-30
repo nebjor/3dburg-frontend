@@ -29,7 +29,7 @@ src/app/
                quote, order, account, cart (services, models, pure helpers)
   layout/      the frame around every page: header (menu, language switcher), footer
   shared/      reusable UI and style sheets: model-viewer, styles/
-  features/    one folder per routed area: landing, about, upload (with quote-result), cart,
+  features/    one folder per routed area: landing, how-it-works, about, upload (with quote-result), cart,
                checkout, payment, account (orders, order detail), admin, legal
 ```
 

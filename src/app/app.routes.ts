@@ -98,6 +98,11 @@ export const shopRoutes: Routes = [
         loadComponent: admin
     },
     {
+        path: 'so-funktioniert-es',
+        data: { titleKey: 'meta.how.title', descriptionKey: 'meta.how.description' },
+        loadComponent: () => import('@features/how-it-works/how-it-works-page.component').then((m) => m.HowItWorksPageComponent)
+    },
+    {
         path: 'ueber-uns',
         data: { titleKey: 'meta.about.title', descriptionKey: 'meta.about.description' },
         loadComponent: () => import('@features/about/about-page.component').then((m) => m.AboutPageComponent)

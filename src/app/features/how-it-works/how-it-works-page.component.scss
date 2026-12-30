@@ -1,0 +1,93 @@
+.how-it-works {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 1rem 4rem;
+    text-align: center;
+
+    @media (min-width: 1024px) {
+        padding: 4rem 2rem 5rem;
+    }
+
+    .kicker {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.12rem;
+        font-weight: 700;
+        color: var(--accent-300);
+    }
+
+    h1 {
+        margin: 0.75rem 0 0;
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+        color: var(--text-100);
+        line-height: 1.08;
+    }
+
+    .intro {
+        margin: 1rem auto 0;
+        max-width: 70ch;
+        color: var(--text-300);
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
+}
+
+.steps-grid {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 900px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.step-card {
+    padding: 1.2rem;
+    text-align: left;
+    border-radius: 1rem;
+    border: 1px solid var(--border-700);
+    background: linear-gradient(180deg, rgba(19, 39, 58, 0.96), rgba(12, 26, 38, 0.96));
+
+    h2 {
+        margin: 0.85rem 0 0;
+        color: var(--text-100);
+        font-size: 1.4rem;
+    }
+
+    p {
+        margin: 0.6rem 0 0;
+        color: var(--text-300);
+        line-height: 1.5;
+    }
+}
+
+.step-number {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--accent-300), var(--accent-500));
+    color: #0a2317;
+    font-weight: 800;
+}
+
+.print-photo {
+    max-width: 640px;
+    margin: 2.5rem auto 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border-700);
+        border-radius: 1.5rem;
+    }
+
+    figcaption {
+        margin-top: 0.75rem;
+        color: var(--text-300);
+    }
+}

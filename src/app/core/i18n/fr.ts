@@ -72,6 +72,9 @@ export const fr: Record<TranslationKey, string> = {
     'meta.orderDetail.title': 'Commande',
     'meta.address.title': 'Adresse de livraison',
     'meta.password.title': 'Compte',
+    'meta.how.title': "Comment fonctionne l'impression 3D à la commande",
+    'meta.how.description':
+        "Téléverser le modèle, choisir matériau et qualité, commander : votre impression 3D de Winterthour en trois étapes, livrée dans toute la Suisse.",
     'meta.about.title': 'À propos',
     'meta.about.description':
         "Impression 3D en Suisse : imprimé à Winterthour, lancé par des étudiants de la ZHAW. Prix immédiat issu du slicer, prix fixe, livraison dans toute la Suisse.",
@@ -110,25 +113,22 @@ export const fr: Record<TranslationKey, string> = {
     'footer.madeIn': 'Imprimé et expédié en Suisse',
 
     // Landing page
-    'landing.subtitle': 'Impression 3D à la commande depuis Winterthour',
     'landing.titleStart': 'Votre modèle.',
     'landing.titleHighlight': 'Imprimé.',
     'landing.titleEnd': 'Livré.',
-    'landing.description':
-        "Téléversez votre fichier STL ou 3MF, choisissez matériau, couleur et qualité et voyez le prix tout de suite. Imprimé sur Bambu Lab A1, expédié dans toute la Suisse.",
-    'landing.yourModel': 'Votre modèle',
-    'landing.printAlt': "3DBenchy imprimé en PLA bleu sur le plateau d'impression",
-    'landing.printedIn': 'Imprimé à Winterthour',
-    'landing.kicker': 'En trois étapes',
-    'landing.howTitle': 'Comment ça marche',
-    'landing.howIntro': "Vous ne décidez que de l'essentiel : matériau, couleur, qualité, quantité. Nous nous occupons du reste.",
-    'landing.step1.title': 'Téléverser le modèle',
-    'landing.step1.text': "Glissez votre modèle STL ou 3MF dans la zone de dépôt et vérifiez-le directement dans l'aperçu 3D.",
-    'landing.step2.title': 'Choisir matériau et qualité',
-    'landing.step2.text':
+    'landing.hint': 'STL ou 3MF. Prix immédiat, imprimé à Winterthour.',
+    'how.printAlt': "3DBenchy imprimé en PLA bleu sur le plateau d'impression",
+    'how.printedIn': 'Imprimé à Winterthour',
+    'how.kicker': 'En trois étapes',
+    'how.title': 'Comment ça marche',
+    'how.intro': "Vous ne décidez que de l'essentiel : matériau, couleur, qualité, quantité. Nous nous occupons du reste.",
+    'how.step1.title': 'Téléverser le modèle',
+    'how.step1.text': "Glissez votre modèle STL ou 3MF dans la zone de dépôt et vérifiez-le directement dans l'aperçu 3D.",
+    'how.step2.title': 'Choisir matériau et qualité',
+    'how.step2.text':
         "Choisissez matériau, couleur et niveau de qualité selon la fonction, l'aspect et le budget. Le prix s'affiche aussitôt.",
-    'landing.step3.title': 'Commander et patienter',
-    'landing.step3.text':
+    'how.step3.title': 'Commander et patienter',
+    'how.step3.text':
         "Après votre paiement, nous contrôlons le modèle, l'imprimons et vous l'envoyons par la poste. Le délai de livraison est indiqué dès le prix.",
 
     // About page

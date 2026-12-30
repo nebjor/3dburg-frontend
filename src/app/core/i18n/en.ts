@@ -72,6 +72,9 @@ export const en: Record<TranslationKey, string> = {
     'meta.orderDetail.title': 'Order',
     'meta.address.title': 'Delivery address',
     'meta.password.title': 'Account',
+    'meta.how.title': 'How made-to-order 3D printing works',
+    'meta.how.description':
+        'Upload a model, choose material and quality, order: your 3D print from Winterthur in three steps, delivered across Switzerland.',
     'meta.about.title': 'About us',
     'meta.about.description':
         '3D printing in Switzerland: printed in Winterthur, launched by ZHAW students. Instant price from the slicer, fixed price, shipping across Switzerland.',
@@ -110,25 +113,22 @@ export const en: Record<TranslationKey, string> = {
     'footer.madeIn': 'Printed and shipped in Switzerland',
 
     // Landing page
-    'landing.subtitle': 'Made-to-order 3D printing from Winterthur',
     'landing.titleStart': 'Your model.',
     'landing.titleHighlight': 'Printed.',
     'landing.titleEnd': 'Delivered.',
-    'landing.description':
-        'Upload your STL or 3MF, choose material, colour and quality and see the price instantly. Printed on a Bambu Lab A1, shipped across Switzerland.',
-    'landing.yourModel': 'Your model',
-    'landing.printAlt': 'A 3DBenchy printed in blue PLA on the print plate',
-    'landing.printedIn': 'Printed in Winterthur',
-    'landing.kicker': 'In three steps',
-    'landing.howTitle': 'How it works',
-    'landing.howIntro': 'You only decide what matters: material, colour, quality, quantity. We take care of the rest.',
-    'landing.step1.title': 'Upload your model',
-    'landing.step1.text': 'Drag your STL or 3MF model into the upload and check it right away in the 3D preview.',
-    'landing.step2.title': 'Choose material and quality',
-    'landing.step2.text':
+    'landing.hint': 'STL or 3MF. Instant price, printed in Winterthur.',
+    'how.printAlt': 'A 3DBenchy printed in blue PLA on the print plate',
+    'how.printedIn': 'Printed in Winterthur',
+    'how.kicker': 'In three steps',
+    'how.title': 'How it works',
+    'how.intro': 'You only decide what matters: material, colour, quality, quantity. We take care of the rest.',
+    'how.step1.title': 'Upload your model',
+    'how.step1.text': 'Drag your STL or 3MF model into the upload and check it right away in the 3D preview.',
+    'how.step2.title': 'Choose material and quality',
+    'how.step2.text':
         'Pick material, colour and quality level to suit function, looks and budget. The price follows instantly.',
-    'landing.step3.title': 'Order and wait',
-    'landing.step3.text':
+    'how.step3.title': 'Order and wait',
+    'how.step3.text':
         'Once you have paid, we check the model, print it and send it to you by post. You see the delivery time right next to the price.',
 
     // About page

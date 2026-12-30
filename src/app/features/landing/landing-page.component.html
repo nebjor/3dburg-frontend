@@ -1,60 +1,33 @@
-<section class="hero-section">
-    <div class="hero-copy">
-        <p class="subtitle">{{ 'landing.subtitle' | t }}</p>
-        <h1>{{ 'landing.titleStart' | t }} <span class="highlight">{{ 'landing.titleHighlight' | t }}</span> {{ 'landing.titleEnd' | t }}</h1>
-        <p class="description">
-            {{ 'landing.description' | t }}
-        </p>
+<section class="landing" [class.dragging]="isDragging()">
+    <h1>
+        <span class="word intro">{{ 'landing.titleStart' | t }}</span>
+        <span class="word intro highlight">{{ 'landing.titleHighlight' | t }}</span>
+        <span class="word intro">{{ 'landing.titleEnd' | t }}</span>
+    </h1>
+
+    <div class="stage">
+        <!-- The poster is the viewer's first frame: it bridges the download and stays when the
+             browser cannot show 3D. -->
+        <img class="poster" [class.replaced]="modelShown()" src="/benchy-poster.webp" width="900" height="900" alt="" />
+        @defer (on immediate) {
+            <app-model-viewer modelUrl="/benchy.glb" sourceUpAxis="y" [autoRotate]="!reducedMotion" [autoRotateSpeed]="1.25"
+                [interactive]="false" [zoom]="2.6" modelColor="#4f8df5"
+                (loadStateChange)="onModelLoadStateChange($event)" />
+        }
     </div>
 
-    <!-- Left the model as the customer uploads it, right the same model as it comes off the
-         printer; the call to action sits on the seam between the two. -->
-    <div class="hero-showcase">
-        <div class="viewer-wrapper">
-            <app-model-viewer modelUrl="/3DBenchy.glb" sourceUpAxis="y" [autoRotate]="true"
-                [autoRotateSpeed]="1.25" [interactive]="false" [zoom]="1.9" modelColor="#4f8df5"></app-model-viewer>
-            <span class="showcase-label">{{ 'landing.yourModel' | t }}</span>
-        </div>
-        <div class="hero-cta">
-            <button mat-raised-button class="primary-btn" type="button" (click)="goToUpload()">
-                {{ 'common.uploadAndPrice' | t }}
-            </button>
-        </div>
-        <figure class="print-photo">
-            <picture>
-                <source srcset="/benchy-print.webp" type="image/webp" />
-                <img src="/benchy-print.jpg" width="1200" height="900" fetchpriority="high"
-                    [alt]="'landing.printAlt' | t" />
-            </picture>
-            <span class="showcase-label">{{ 'landing.printedIn' | t }}</span>
-        </figure>
+    <div class="call-to-action">
+        <label class="upload-button">
+            <input type="file" accept=".stl,.3mf" (change)="onFileInputChange($event)" />
+            {{ 'common.uploadModel' | t }}
+        </label>
+        <p class="hint intro">{{ 'landing.hint' | t }}</p>
     </div>
-</section>
 
-<section class="how-it-works" id="how-it-works">
-    <p class="kicker">{{ 'landing.kicker' | t }}</p>
-    <h2>{{ 'landing.howTitle' | t }}</h2>
-    <p class="intro">
-        {{ 'landing.howIntro' | t }}
-    </p>
-
-    <div class="steps-grid">
-        <article class="step-card">
-            <span class="step-number">1</span>
-            <h3>{{ 'landing.step1.title' | t }}</h3>
-            <p>{{ 'landing.step1.text' | t }}</p>
-        </article>
-
-        <article class="step-card">
-            <span class="step-number">2</span>
-            <h3>{{ 'landing.step2.title' | t }}</h3>
-            <p>{{ 'landing.step2.text' | t }}</p>
-        </article>
-
-        <article class="step-card">
-            <span class="step-number">3</span>
-            <h3>{{ 'landing.step3.title' | t }}</h3>
-            <p>{{ 'landing.step3.text' | t }}</p>
-        </article>
-    </div>
+    @if (!smokeGone()) {
+        <app-smoke class="smoke intro" (animationend)="smokeGone.set(true)" />
+    }
+    @if (isDragging()) {
+        <p class="drop-overlay">{{ 'upload.dropTitle' | t }}</p>
+    }
 </section>

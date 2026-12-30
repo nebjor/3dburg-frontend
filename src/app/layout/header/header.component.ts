@@ -1,5 +1,5 @@
 import { DecimalPipe, formatNumber, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -40,6 +40,9 @@ export class HeaderComponent {
     private readonly i18n = inject(I18nService);
     private readonly destroyRef = inject(DestroyRef);
     private readonly loggingOutState = signal(false);
+
+    /** Off on the landing page, whose one button is the upload. */
+    readonly showUpload = input(true);
 
     /**
      * The admin host serves only the panel, so the shop's widgets stay out of its header. Known

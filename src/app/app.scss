@@ -10,6 +10,18 @@
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
+// The landing page: exactly one screen, and scrollable only where even a short one is too low
+// (a phone held sideways).
+.one-screen {
+    height: 100svh;
+    min-height: 30rem;
+
+    .main-content {
+        display: flex;
+        min-height: 0;
+    }
+}
+
 .main-content {
     flex-grow: 1;
 }

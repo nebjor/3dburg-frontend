@@ -72,6 +72,9 @@ export const it: Record<TranslationKey, string> = {
     'meta.orderDetail.title': 'Ordine',
     'meta.address.title': 'Indirizzo di consegna',
     'meta.password.title': 'Account',
+    'meta.how.title': 'Come funziona la stampa 3D su ordinazione',
+    'meta.how.description':
+        'Carica il modello, scegli materiale e qualità, ordina: la tua stampa 3D da Winterthur in tre passi, consegnata in tutta la Svizzera.',
     'meta.about.title': 'Chi siamo',
     'meta.about.description':
         'Stampa 3D in Svizzera: stampato a Winterthur, lanciato da studenti della ZHAW. Prezzo immediato dallo slicer, prezzo fisso, spedizione in tutta la Svizzera.',
@@ -110,25 +113,22 @@ export const it: Record<TranslationKey, string> = {
     'footer.madeIn': 'Stampato e spedito in Svizzera',
 
     // Landing page
-    'landing.subtitle': 'Stampa 3D su ordinazione da Winterthur',
     'landing.titleStart': 'Il tuo modello.',
     'landing.titleHighlight': 'Stampato.',
     'landing.titleEnd': 'Consegnato.',
-    'landing.description':
-        'Carica il tuo file STL o 3MF, scegli materiale, colore e qualità e vedi subito il prezzo. Stampato su Bambu Lab A1, spedito in tutta la Svizzera.',
-    'landing.yourModel': 'Il tuo modello',
-    'landing.printAlt': 'Un 3DBenchy stampato in PLA blu sul piatto di stampa',
-    'landing.printedIn': 'Stampato a Winterthur',
-    'landing.kicker': 'In tre passi',
-    'landing.howTitle': 'Come funziona',
-    'landing.howIntro': 'Decidi solo l’essenziale: materiale, colore, qualità, quantità. Al resto pensiamo noi.',
-    'landing.step1.title': 'Carica il modello',
-    'landing.step1.text': 'Trascina il tuo modello STL o 3MF nell’area di caricamento e controllalo subito nell’anteprima 3D.',
-    'landing.step2.title': 'Scegli materiale e qualità',
-    'landing.step2.text':
+    'landing.hint': 'STL o 3MF. Prezzo immediato, stampato a Winterthur.',
+    'how.printAlt': 'Un 3DBenchy stampato in PLA blu sul piatto di stampa',
+    'how.printedIn': 'Stampato a Winterthur',
+    'how.kicker': 'In tre passi',
+    'how.title': 'Come funziona',
+    'how.intro': 'Decidi solo l’essenziale: materiale, colore, qualità, quantità. Al resto pensiamo noi.',
+    'how.step1.title': 'Carica il modello',
+    'how.step1.text': 'Trascina il tuo modello STL o 3MF nell’area di caricamento e controllalo subito nell’anteprima 3D.',
+    'how.step2.title': 'Scegli materiale e qualità',
+    'how.step2.text':
         'Scegli materiale, colore e livello di qualità in base a funzione, aspetto e budget. Il prezzo arriva subito.',
-    'landing.step3.title': 'Ordina e aspetta',
-    'landing.step3.text':
+    'how.step3.title': 'Ordina e aspetta',
+    'how.step3.text':
         'Dopo il pagamento controlliamo il modello, lo stampiamo e te lo spediamo per posta. Il tempo di consegna lo vedi già insieme al prezzo.',
 
     // About page
