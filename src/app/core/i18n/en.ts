@@ -172,7 +172,7 @@ export const en: Record<TranslationKey, string> = {
     'upload.subtextEmpty': 'Drag your STL or 3MF file into the box or click it to choose a file.',
     'upload.subtextConfig': 'Choose material, colour, quality and quantity. The price is only calculated when you ask for it.',
     'upload.fileInputAria': 'Choose an STL or 3MF file',
-    'upload.dropTitle': 'DROP FILE HERE',
+    'upload.dropTitle': 'Drop your file here',
     'upload.dropHint': 'or click to choose',
     'upload.loadingModel': 'Loading model... {percent}%',
     'upload.preparingModel': 'Preparing model...',

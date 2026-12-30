@@ -46,9 +46,9 @@
 .step-card {
     padding: 1.2rem;
     text-align: left;
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     border: 1px solid var(--border-700);
-    background: linear-gradient(180deg, rgba(19, 39, 58, 0.96), rgba(12, 26, 38, 0.96));
+    background: var(--card-background);
 
     h2 {
         margin: 0.85rem 0 0;
@@ -70,7 +70,7 @@
     height: 2.2rem;
     border-radius: 999px;
     background: linear-gradient(180deg, var(--accent-300), var(--accent-500));
-    color: #0a2317;
+    color: var(--button-text);
     font-weight: 800;
 }
 
@@ -83,7 +83,7 @@
         width: 100%;
         height: auto;
         border: 1px solid var(--border-700);
-        border-radius: 1.5rem;
+        border-radius: var(--radius-card);
     }
 
     figcaption {

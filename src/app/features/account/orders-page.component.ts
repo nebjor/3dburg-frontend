@@ -20,7 +20,7 @@ type OrdersState = 'loading' | 'ready' | 'error';
     selector: 'app-orders-page',
     imports: [RouterLink, DatePipe, DecimalPipe, TranslatePipe],
     templateUrl: './orders-page.component.html',
-    styleUrls: ['../../shared/styles/customer-page.scss', './orders-page.component.scss'],
+    styleUrl: './orders-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OrdersPageComponent {

@@ -177,7 +177,7 @@ export const de = {
     'upload.subtextEmpty': 'Zieh deine STL- oder 3MF-Datei in das Feld oder klick hinein, um eine Datei auszuwählen.',
     'upload.subtextConfig': 'Wähle Material, Farbe, Qualität und Menge. Der Preis wird erst berechnet, wenn du ihn anforderst.',
     'upload.fileInputAria': 'STL oder 3MF Datei auswählen',
-    'upload.dropTitle': 'DATEI HIER ABLEGEN',
+    'upload.dropTitle': 'Datei hier ablegen',
     'upload.dropHint': 'oder klicken zum Auswählen',
     'upload.loadingModel': 'Lade Modell... {percent}%',
     'upload.preparingModel': 'Modell wird aufbereitet...',

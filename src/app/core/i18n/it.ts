@@ -172,7 +172,7 @@ export const it: Record<TranslationKey, string> = {
     'upload.subtextEmpty': 'Trascina il tuo file STL o 3MF nel riquadro o clicca per scegliere un file.',
     'upload.subtextConfig': 'Scegli materiale, colore, qualità e quantità. Il prezzo viene calcolato solo quando lo richiedi.',
     'upload.fileInputAria': 'Scegli un file STL o 3MF',
-    'upload.dropTitle': 'TRASCINA QUI IL FILE',
+    'upload.dropTitle': 'Trascina qui il file',
     'upload.dropHint': 'oppure clicca per scegliere',
     'upload.loadingModel': 'Caricamento del modello... {percent}%',
     'upload.preparingModel': 'Preparazione del modello...',

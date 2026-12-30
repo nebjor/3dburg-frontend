@@ -42,7 +42,7 @@ const EMAIL_VALIDATORS = [Validators.required, Validators.email, Validators.maxL
     selector: 'app-login-page',
     imports: [ReactiveFormsModule, TranslatePipe],
     templateUrl: './login-page.component.html',
-    styleUrls: ['../../shared/styles/customer-page.scss', './login-page.component.scss'],
+    styleUrl: './login-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginPageComponent {

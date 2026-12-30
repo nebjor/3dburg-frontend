@@ -28,10 +28,14 @@ src/app/
   core/        app-wide singletons: api (generated types), config, i18n, seo, routing,
                quote, order, account, cart (services, models, pure helpers)
   layout/      the frame around every page: header (menu, language switcher), footer
-  shared/      reusable UI and style sheets: model-viewer, styles/
+  shared/      reusable UI: model-viewer, the legal page sheet
   features/    one folder per routed area: landing, how-it-works, about, upload (with quote-result), cart,
                checkout, payment, account (orders, order detail), admin, legal
 ```
+
+The look lives in `src/styles/`: `_tokens.scss` holds every design value (colours, font, radii,
+shadows), `_customer-page.scss` the shared page, card, form and button styles. A component sheet
+keeps only what is special about that page.
 
 Imports go one way: `features` -> `layout` / `shared` -> `core`. A feature never imports another
 feature. Cross-layer imports use the aliases `@core/*`, `@layout/*`, `@shared/*`, `@features/*`;
