@@ -12,7 +12,8 @@ and decisions. Read an ADR before changing what it decided.
 - `npx ng test --watch=false` — Vitest unit tests; must be green before a PR.
 - `npx ng build` — production build with the budgets in `angular.json`; no new warnings.
 - `npm run e2e:smoke` — visual smoke against the prerendered build with the mock API
-  (`e2e/`); run it after any template or style change.
+  (`e2e/`); run it after any template or style change. CI also compares the main pages with
+  `e2e/reference/`; renew the pictures through the workflow, never by hand (`e2e/README.md`).
 - `OPENAPI_FILE=<path>/openapi.json npm run -s api:types` — regenerate `src/app/core/api/openapi.d.ts`
   from the backend contract. Never edit that file by hand; hand-written overlays live next to
   the models that need them (`account.models.ts`).
