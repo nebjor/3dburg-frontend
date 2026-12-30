@@ -1,0 +1,125 @@
+name: Security
+
+# The checks that look for what the build and the tests cannot see: flaws in the code's data
+# flow, secrets in the history and known vulnerabilities in dependencies. They run for every
+# pull request and every push to main, and once a week on main, because advisories and CodeQL
+# queries change while the code does not.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "37 4 * * 1"
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+# Nothing by default; every job asks for exactly what it needs.
+permissions: {}
+
+jobs:
+  codeql:
+    name: CodeQL (TypeScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Uploads the findings to the repository's code scanning alerts.
+      security-events: write
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # TypeScript is analysed from source, so there is nothing to install or build here.
+      - name: Initialise CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+
+      - name: Analyse
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:javascript-typescript
+
+  gitleaks:
+    name: Secret scan (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      # The whole history, all branches and tags: a secret that was committed and later removed
+      # is still public in a public repository.
+      - name: Check out the full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The MIT-licensed scanner itself, at a pinned version, instead of gitleaks-action: the
+      # action is under a commercial licence that is free for personal accounts only and would
+      # need a licence key the day this repository moves to an organisation. `gitleaks git`
+      # walks every commit of every ref; --redact keeps a finding's value out of the public log.
+      - name: Scan every commit
+        run: >
+          docker run --rm
+          --volume "$GITHUB_WORKSPACE:/repo:ro" --workdir /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1
+          git --redact --no-banner --verbose .
+
+  dependency-review:
+    name: Dependency review
+    # Compares the dependencies of the pull request with those of its base, so it has nothing to
+    # do on a push or on the weekly run.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # Fails the pull request when it adds or raises a dependency to a version with a known
+      # vulnerability of high or critical severity.
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v5.0.1
+        with:
+          fail-on-severity: high
+
+  npm-audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # The same Node as CI. npm audit reads package-lock.json, so nothing is installed and
+      # there is no npm cache to restore or save.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          package-manager-cache: false
+
+      # Blocks: these packages run in the SSR server that faces the internet and in the
+      # customer's browser, and the dependency review above only sees what a pull request
+      # changes, not an advisory published against what main already ships.
+      - name: Fail on high or critical vulnerabilities in what ships
+        run: npm audit --omit=dev --audit-level=high
+
+      # Reports only: build and test tooling never reaches the server or the browser, and its
+      # fixes mostly arrive with the next Angular release. Listed so they are seen, without
+      # turning every pull request red for something it cannot fix.
+      - name: Report vulnerabilities in the development tooling
+        if: always()
+        run: npm audit || echo "::warning title=npm audit::Vulnerabilities in development dependencies, see the log of this step."

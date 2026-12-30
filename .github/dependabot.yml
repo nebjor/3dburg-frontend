@@ -1,0 +1,44 @@
+version: 2
+
+# One maintainer reads every pull request, so the updates are batched: once a week, and all minor
+# and patch bumps of an ecosystem arrive as a single pull request. A major version stays its own
+# pull request, because it is the kind that needs its release notes read.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      # The Angular packages only work at the same major, so a new major is one pull request
+      # for all of them rather than a dozen that cannot be merged one by one.
+      angular-major:
+        patterns: ["@angular/*"]
+        update-types: [major]
+    ignore:
+      # The Angular compiler accepts a fixed TypeScript range; a newer TypeScript arrives with
+      # the Angular release that supports it, not on its own.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # The Node typings follow the Node version the server and CI run, not the newest Node.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # The workflows pin actions by major tag (by full version where an action publishes no major
+  # tag); this raises them when a new version is released.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Zurich
+    groups:
+      github-actions:
+        patterns: ["*"]
