@@ -11,7 +11,7 @@
         <img class="poster" [class.replaced]="modelShown()" src="/benchy-poster.webp" width="900" height="900" alt="" />
         @defer (on immediate) {
             <app-model-viewer modelUrl="/benchy.glb" sourceUpAxis="y" [autoRotate]="!reducedMotion" [autoRotateSpeed]="1.25"
-                [interactive]="false" [zoom]="2.6" modelColor="#4f8df5"
+                [interactive]="false" [zoom]="2.1" modelColor="#4f8df5"
                 (loadStateChange)="onModelLoadStateChange($event)" />
         }
     </div>
