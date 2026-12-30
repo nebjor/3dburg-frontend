@@ -16,6 +16,7 @@ Each page in `smoke.spec.mjs` runs at 1366 px and 390 px:
 6. On the upload steps the viewer `<canvas>` draws something (compared with the page behind it).
 7. The served HTML of `/`, `/upload` and `/agb` has its own `<title>` and `index, follow`, `/warenkorb` is `noindex`; the front proxy sends `X-Forwarded-*` like Caddy, so the bare client shell fails this check.
 8. A full-page screenshot per page and width lands in `e2e/screenshots/` (git-ignored; CI uploads it).
+9. Pages with `compare: true` look exactly like their approved picture in `e2e/reference/` (see below).
 
 Pages: landing, upload (dropzone, configuration, loading, quote, quote with quantity 4), cart,
 checkout (signed in through the stub, and signed out: redirect to the login), login, account (orders,
@@ -43,11 +44,27 @@ older than anything in `src/`, `public/` or `angular.json`; `E2E_SKIP_BUILD=1` n
 tests the build artifact of the previous job).
 `STUB_ACCOUNT=1` starts the mock with a signed-in customer; the spec toggles it per page.
 
+## Reference pictures
+
+Landing, upload (configuration, quote), cart, checkout, login, one order and how it works are
+compared with the pictures in `reference/`, on desktop and phone. Text is drawn a little differently on every
+operating system, so the comparison only runs on Linux; elsewhere it is skipped. The 3D view is
+hidden and the year in the footer is fixed; anything new that depends on the clock belongs in
+`compareWithReference()`.
+
+CI is red because a picture differs? The run's artifact `picture-differences-…` holds
+`expected` (approved), `actual` (now) and `diff` (differences in red).
+
+- **Not intended:** fix the cause in the code.
+- **Intended:** Actions → "Renew reference pictures" → *Run workflow* → pick the branch of the pull
+  request. It commits the new pictures to the branch and starts CI again; review them there.
+
 ## Add a page
 
 1. Add an entry to `PAGES` in `smoke.spec.mjs`: `name` (used for the screenshot), `open(page)`
    that brings the browser to the state, `german: true` for German copy, `viewer: true` when a
-   canvas must draw, `account: true` for pages that need a signed-in customer.
+   canvas must draw, `account: true` for pages that need a signed-in customer,
+   `compare: true` for a reference picture (create it with "Renew reference pictures").
 2. Add an endpoint to `mock-api.mjs` if the page calls one it does not know; keep the shape
    exact against `openapi.d.ts`.
 3. Run `npm run e2e:smoke -- -g "<name>"` and look at `e2e/screenshots/<name>-*.png`.

@@ -1,0 +1,54 @@
+name: Renew reference pictures
+
+# Start by hand after an intended change of the look: Actions → "Renew reference pictures" →
+# Run workflow → pick the branch of the pull request. See e2e/README.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  renew:
+    name: Renew reference pictures
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04 # same system as "Visual smoke" in ci.yml
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Take the pictures
+        run: npm run e2e:smoke -- --grep @picture --update-snapshots
+
+      - name: Commit changed pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add e2e/reference
+          if git diff --cached --quiet; then
+            echo "All reference pictures are up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --name-only >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Renew reference pictures"
+          git push
+          # A push with this token does not start CI by itself.
+          gh workflow run ci.yml --ref "$GITHUB_REF_NAME"

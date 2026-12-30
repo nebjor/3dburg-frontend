@@ -7,6 +7,7 @@ export default defineConfig({
     workers: 1,
     reporter: [['list'], ['html', { open: 'never', outputFolder: 'e2e/report' }]],
     outputDir: 'test-results',
+    snapshotPathTemplate: '{testDir}/reference/{arg}{ext}',
     use: {
         baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4310',
         browserName: 'chromium',

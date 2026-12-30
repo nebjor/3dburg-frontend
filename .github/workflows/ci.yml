@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch: # started by renew-pictures.yml
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -51,10 +52,16 @@ jobs:
 
   # Opens every customer page in Chromium against the production build and the mock API.
   visual-smoke:
-    name: Visual smoke
+    name: Visual smoke (${{ matrix.screen }})
     needs: build-and-test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # the reference pictures are taken on the same system
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { screen: desktop, tests: '--grep-invert "at 390 px"' }
+          - { screen: phone, tests: '--grep "at 390 px"' }
 
     steps:
       - name: Check out
@@ -81,7 +88,7 @@ jobs:
 
       # A fresh checkout has newer file times than the downloaded build, so skip the staleness check.
       - name: Visual smoke
-        run: npm run e2e:smoke
+        run: npm run e2e:smoke -- ${{ matrix.tests }}
         env:
           E2E_SKIP_BUILD: "1"
 
@@ -89,7 +96,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-screenshots
+          name: smoke-screenshots-${{ matrix.screen }}
           path: e2e/screenshots/**
           if-no-files-found: ignore
 
@@ -97,6 +104,15 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.screen }}
           path: e2e/report/**
+          if-no-files-found: ignore
+
+      # expected, actual and diff for every page that no longer matches its reference picture.
+      - name: Upload picture differences
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picture-differences-${{ matrix.screen }}
+          path: test-results/**/*.png
           if-no-files-found: ignore

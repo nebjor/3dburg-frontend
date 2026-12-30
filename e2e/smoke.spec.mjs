@@ -6,6 +6,7 @@ import {
     auditPage,
     canvasHasPixels,
     chooseModel,
+    compareWithReference,
     configureMock,
     openLanding,
     screenshot,
@@ -41,10 +42,11 @@ async function addToCartAndFollow(page, link) {
 
 /**
  * One entry per page state. `open` brings the browser there; `german` enables the German-only
- * checks; `viewer` asserts that the WebGL canvas draws; `account` signs in through the stub.
+ * checks; `viewer` asserts that the WebGL canvas draws; `account` signs in through the stub;
+ * `compare` holds the page against its approved picture.
  */
 const PAGES = [
-    { name: 'landing', open: openLanding, viewer: true, oneScreen: true, german: true },
+    { name: 'landing', compare: true, open: openLanding, viewer: true, oneScreen: true, german: true },
     {
         name: 'upload-dropzone',
         open: async (page) => {
@@ -53,7 +55,7 @@ const PAGES = [
         },
         german: true
     },
-    { name: 'upload-configure', open: chooseModel, german: true, viewer: true },
+    { name: 'upload-configure', compare: true, open: chooseModel, german: true, viewer: true },
     {
         name: 'upload-loading',
         open: async (page) => {
@@ -71,9 +73,10 @@ const PAGES = [
         german: true
     },
     { name: 'upload-quote', open: (page) => reachQuote(page), german: true, viewer: true },
-    { name: 'upload-quote-qty4', open: (page) => reachQuote(page, 4), german: true, viewer: true, discount: '.price .discount' },
+    { name: 'upload-quote-qty4', compare: true, open: (page) => reachQuote(page, 4), german: true, viewer: true, discount: '.price .discount' },
     {
         name: 'cart',
+        compare: true,
         open: async (page) => {
             await reachQuote(page, 4);
             await addToCartAndFollow(page, 'Zum Warenkorb');
@@ -84,6 +87,7 @@ const PAGES = [
     },
     {
         name: 'checkout',
+        compare: true,
         open: async (page) => {
             await reachQuote(page);
             await addToCartAndFollow(page, 'Zur Kasse');
@@ -103,12 +107,12 @@ const PAGES = [
         },
         german: true
     },
-    { name: 'login', open: (page) => page.goto('/konto/anmelden'), german: true },
+    { name: 'login', compare: true, open: (page) => page.goto('/konto/anmelden'), german: true },
     { name: 'account-orders', open: (page) => page.goto('/konto/bestellungen'), german: true, account: true },
-    { name: 'account-order', open: (page) => page.goto('/konto/bestellungen/POD-1001'), german: true, account: true },
+    { name: 'account-order', compare: true, open: (page) => page.goto('/konto/bestellungen/POD-1001'), german: true, account: true },
     { name: 'account-address', open: (page) => page.goto('/konto/adresse'), german: true, account: true },
     { name: 'account-password', open: (page) => page.goto('/konto/passwort'), german: true, account: true },
-    { name: 'how-it-works', open: (page) => page.goto('/so-funktioniert-es'), german: true },
+    { name: 'how-it-works', compare: true, open: (page) => page.goto('/so-funktioniert-es'), german: true },
     { name: 'about', open: (page) => page.goto('/ueber-uns'), german: true },
     { name: 'imprint', open: (page) => page.goto('/impressum'), german: true },
     {
@@ -162,7 +166,7 @@ for (const { width, height } of WIDTHS) {
         });
 
         for (const entry of PAGES) {
-            test(entry.name, async ({ page }) => {
+            test(entry.name, { tag: entry.compare ? '@picture' : [] }, async ({ page }) => {
                 const errors = [];
                 page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
                 page.on('console', (message) => {
@@ -194,6 +198,7 @@ for (const { width, height } of WIDTHS) {
                     await screenshot(page, entry.name, width);
                     const problems = await page.evaluate(auditPage, { german: entry.german });
                     expect([...errors, ...problems]).toEqual([]);
+                    if (entry.compare) await compareWithReference(page, entry.name, width);
                     await entry.finish?.(page);
                 } finally {
                     if (entry.account) await signOutViaStub();

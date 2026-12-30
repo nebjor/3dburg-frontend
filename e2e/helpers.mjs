@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,26 @@ export async function chooseModel(page) {
 export async function screenshot(page, name, width) {
     mkdirSync(SCREENSHOT_DIR, { recursive: true });
     await page.screenshot({ path: resolve(SCREENSHOT_DIR, `${name}-${width}.png`), fullPage: true });
+}
+
+/**
+ * Compares the page with its approved picture in `e2e/reference/`. Text is drawn a little
+ * differently on every operating system, so the pictures only count on Linux, where CI takes them.
+ */
+export async function compareWithReference(page, name, width) {
+    if (process.platform !== 'linux') return;
+    // The turning 3D view never looks the same twice; the landing page shows its still picture.
+    await page.addStyleTag({
+        content: 'app-model-viewer canvas { visibility: hidden !important } .poster { visibility: visible !important }'
+    });
+    await page.evaluate(() => {
+        for (const p of document.querySelectorAll('app-footer p')) {
+            if (p.textContent.startsWith('©')) p.textContent = p.textContent.replace(/\d{4}/, '2026');
+        }
+        scrollTo(0, 0);
+    });
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot(`${name}-${width}.png`, { fullPage: true });
 }
 
 /**
