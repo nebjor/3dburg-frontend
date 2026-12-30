@@ -2,10 +2,12 @@
 // console errors, clipped text, cut sentences or duplicate buttons. See e2e/README.md.
 import { expect, test } from '@playwright/test';
 import {
+    MODEL_PATH,
     auditPage,
     canvasHasPixels,
     chooseModel,
     configureMock,
+    openLanding,
     screenshot,
     settle,
     signInViaStub,
@@ -29,11 +31,20 @@ async function reachQuote(page, quantity) {
 }
 
 /**
+ * Follows the link the customer gets after adding. A hard reload instead would cut off the model
+ * file that is still being stored, and the cart drops a line without its file.
+ */
+async function addToCartAndFollow(page, link) {
+    await page.getByRole('button', { name: 'In den Warenkorb' }).click();
+    await page.locator('main').getByRole('link', { name: link }).click();
+}
+
+/**
  * One entry per page state. `open` brings the browser there; `german` enables the German-only
  * checks; `viewer` asserts that the WebGL canvas draws; `account` signs in through the stub.
  */
 const PAGES = [
-    { name: 'landing', open: (page) => page.goto('/'), german: true },
+    { name: 'landing', open: openLanding, viewer: true, oneScreen: true, german: true },
     {
         name: 'upload-dropzone',
         open: async (page) => {
@@ -65,8 +76,7 @@ const PAGES = [
         name: 'cart',
         open: async (page) => {
             await reachQuote(page, 4);
-            await page.getByRole('button', { name: 'In den Warenkorb' }).click();
-            await page.goto('/warenkorb');
+            await addToCartAndFollow(page, 'Zum Warenkorb');
             await page.getByText('3DBenchy.stl').first().waitFor();
         },
         german: true,
@@ -76,8 +86,7 @@ const PAGES = [
         name: 'checkout',
         open: async (page) => {
             await reachQuote(page);
-            await page.getByRole('button', { name: 'In den Warenkorb' }).click();
-            await page.goto('/checkout');
+            await addToCartAndFollow(page, 'Zur Kasse');
             await page.locator('form.customer-form').waitFor();
         },
         german: true,
@@ -88,8 +97,7 @@ const PAGES = [
         name: 'checkout-signed-out',
         open: async (page) => {
             await reachQuote(page);
-            await page.getByRole('button', { name: 'In den Warenkorb' }).click();
-            await page.goto('/checkout');
+            await addToCartAndFollow(page, 'Zur Kasse');
             await page.waitForURL(/\/konto\/anmelden\?returnTo=%2Fcheckout/);
             await page.getByRole('button', { name: 'Anmelden' }).first().waitFor();
         },
@@ -100,14 +108,16 @@ const PAGES = [
     { name: 'account-order', open: (page) => page.goto('/konto/bestellungen/POD-1001'), german: true, account: true },
     { name: 'account-address', open: (page) => page.goto('/konto/adresse'), german: true, account: true },
     { name: 'account-password', open: (page) => page.goto('/konto/passwort'), german: true, account: true },
+    { name: 'how-it-works', open: (page) => page.goto('/so-funktioniert-es'), german: true },
     { name: 'about', open: (page) => page.goto('/ueber-uns'), german: true },
     { name: 'imprint', open: (page) => page.goto('/impressum'), german: true },
     {
         name: 'landing-fr',
         open: async (page) => {
-            await page.goto('/');
+            await openLanding(page);
             await switchLanguage(page, 'Français');
         },
+        oneScreen: true,
         german: false
     }
 ];
@@ -125,7 +135,7 @@ test.describe('served HTML', () => {
 
     test('indexable pages carry their own title and "index, follow"', async () => {
         const titles = [];
-        for (const path of ['/', '/upload', '/agb']) {
+        for (const path of ['/', '/upload', '/so-funktioniert-es', '/agb']) {
             const source = await html(path);
             expect(source, path).toContain('<meta name="robots" content="index, follow">');
             titles.push(titleOf(source));
@@ -142,6 +152,14 @@ test.describe('served HTML', () => {
 for (const { width, height } of WIDTHS) {
     test.describe(`at ${width} px`, () => {
         test.use({ viewport: { width, height } });
+
+        test('a model chosen on the landing page is ready to configure', async ({ page }) => {
+            await page.goto('/');
+            await page.locator('input[type=file]').setInputFiles(MODEL_PATH);
+            await page.waitForURL('**/upload');
+            await page.locator('select[formcontrolname=filament]').waitFor();
+            await expect(page.getByText('3DBenchy.stl')).toBeVisible();
+        });
 
         for (const entry of PAGES) {
             test(entry.name, async ({ page }) => {
@@ -166,6 +184,11 @@ for (const { width, height } of WIDTHS) {
                     }
                     if (entry.viewer) {
                         await expect.poll(() => canvasHasPixels(page), { message: 'viewer canvas draws', timeout: 20_000 }).toBe(true);
+                    }
+
+                    if (entry.oneScreen) {
+                        const overflow = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+                        expect(overflow, 'the landing page fits on one screen').toBeLessThanOrEqual(0);
                     }
 
                     await screenshot(page, entry.name, width);

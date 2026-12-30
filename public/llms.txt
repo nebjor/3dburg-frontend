@@ -22,8 +22,9 @@
 
 ## Seiten
 
-- [Startseite](https://3dburg.ch/): Angebot und Ablauf
+- [Startseite](https://3dburg.ch/): Modell hochladen
 - [Modell hochladen](https://3dburg.ch/upload): Upload, Konfiguration und Sofortpreis
+- [So funktioniert es](https://3dburg.ch/so-funktioniert-es): die drei Schritte vom Modell bis zur Lieferung
 - [Über uns](https://3dburg.ch/ueber-uns): Produktion in Winterthur, Herkunft aus der ZHAW
 - [Impressum](https://3dburg.ch/impressum)
 - [AGB](https://3dburg.ch/agb)

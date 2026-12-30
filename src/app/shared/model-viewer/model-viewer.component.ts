@@ -2,11 +2,13 @@ import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, OnChanges, 
 import { isPlatformBrowser } from '@angular/common';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-type ModelLoadState = 'idle' | 'loading' | 'loaded' | 'error';
+/** 'lost': the graphics driver dropped the 3D view; 'loaded' follows if it comes back. */
+export type ModelLoadState = 'idle' | 'loading' | 'loaded' | 'error' | 'lost';
 
 @Component({
   selector: 'app-model-viewer',
@@ -14,7 +16,7 @@ type ModelLoadState = 'idle' | 'loading' | 'loaded' | 'error';
   template: `<div #viewerContainer class="viewer-container"></div>`,
   styles: [`
     :host { display: block; width: 100%; height: 100%; }
-    .viewer-container { width: 100%; height: 100%; min-height: 240px; border-radius: 1.5rem; overflow: hidden; }
+    .viewer-container { position: relative; width: 100%; height: 100%; min-height: 240px; border-radius: 1.5rem; overflow: hidden; }
   `]
 })
 export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy {
@@ -46,6 +48,7 @@ export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy
   private activeModel?: THREE.Object3D;
   private readonly zAxis = new THREE.Vector3(0, 0, 1);
   private readonly timer = new THREE.Timer();
+  private resizeObserver?: ResizeObserver;
 
   // Define your brand material once to reuse it
   private brandMaterial = new THREE.MeshStandardMaterial({
@@ -109,8 +112,12 @@ export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy
       return false;
     }
     this.renderer.setSize(container.clientWidth, container.clientHeight);
-    this.renderer.setPixelRatio(window.devicePixelRatio);
+    // Phones report 3 and more, which costs battery and shows no difference on a preview.
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Out of the flow: a canvas that widens its own container would grow with every resize.
+    this.renderer.domElement.style.position = 'absolute';
     container.appendChild(this.renderer.domElement);
+    this.handleContextLoss(this.renderer.domElement);
 
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -153,8 +160,24 @@ export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy
     }
 
     this.animate();
-    window.addEventListener('resize', this.onResize);
+    // The container also changes size without the window, e.g. when a web font arrives.
+    this.resizeObserver = new ResizeObserver(this.onResize);
+    this.resizeObserver.observe(container);
     return true;
+  }
+
+  /** A lost view is a white box in most browsers: hide it until three.js has restored it. */
+  private handleContextLoss(canvas: HTMLCanvasElement) {
+    canvas.addEventListener('webglcontextlost', () => {
+      canvas.style.visibility = 'hidden';
+      this.setLoadingState('lost');
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      canvas.style.visibility = '';
+      if (this.activeModel) {
+        this.setLoadingState('loaded');
+      }
+    });
   }
 
   private loadModel(modelUrl: string) {
@@ -171,7 +194,7 @@ export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy
     };
 
     if (extension === 'glb' || extension === 'gltf') {
-      const loader = new GLTFLoader();
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
       loader.load(modelUrl, (gltf) => {
         gltf.scene.traverse((child) => {
           if (child instanceof THREE.Mesh) {
@@ -303,6 +326,9 @@ export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy
 
   private onResize = () => {
     const container = this.viewerContainer.nativeElement;
+    if (!container.clientWidth || !container.clientHeight) {
+      return;
+    }
     this.camera.aspect = container.clientWidth / container.clientHeight;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(container.clientWidth, container.clientHeight);
@@ -311,7 +337,7 @@ export class ModelViewerComponent implements AfterViewInit, OnChanges, OnDestroy
   ngOnDestroy() {
     if (this.isBrowser && this.animationId !== undefined) {
       cancelAnimationFrame(this.animationId);
-      window.removeEventListener('resize', this.onResize);
+      this.resizeObserver?.disconnect();
       this.timer.dispose();
       this.renderer.dispose();
     }

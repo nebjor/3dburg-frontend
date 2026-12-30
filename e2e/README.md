@@ -20,7 +20,8 @@ Each page in `smoke.spec.mjs` runs at 1366 px and 390 px:
 Pages: landing, upload (dropzone, configuration, loading, quote, quote with quantity 4), cart,
 checkout (signed in through the stub, and signed out: redirect to the login), login, account (orders,
 one order, address, password, signed in through the stub),
-about, imprint and the French landing page.
+how it works, about, imprint and the French landing page. The landing page is captured after its
+intro and must fit on one screen; a separate test follows a file chosen there to the upload page.
 
 ## Run it
 

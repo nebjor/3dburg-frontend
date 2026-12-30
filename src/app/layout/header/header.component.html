@@ -78,10 +78,12 @@
                     </section>
                 }
             </div>
-            <button mat-raised-button class="upload-btn" type="button" (click)="goToUpload()">
-                <span class="label-full">{{ 'common.uploadModel' | t }}</span>
-                <span class="label-short">{{ 'header.uploadShort' | t }}</span>
-            </button>
+            @if (showUpload()) {
+                <button mat-raised-button class="upload-btn" type="button" (click)="goToUpload()">
+                    <span class="label-full">{{ 'common.uploadModel' | t }}</span>
+                    <span class="label-short">{{ 'header.uploadShort' | t }}</span>
+                </button>
+            }
         </div>
     }
 </mat-toolbar>

@@ -21,9 +21,10 @@ import { CART_MAX_ITEMS, CartItem, CartService } from '@core/cart/cart.service';
 import { TranslationKey } from '@core/i18n/de';
 import { I18nService } from '@core/i18n/i18n.service';
 import { TranslatePipe } from '@core/i18n/translate.pipe';
-import { ModelViewerComponent } from '@shared/model-viewer/model-viewer.component';
+import { ModelLoadState, ModelViewerComponent } from '@shared/model-viewer/model-viewer.component';
 import { formatQualityOption } from '@core/quote/quality-labels';
 import { ColorOption, FilamentOption, QualityOption, QuoteOptions, QuoteResponse } from '@core/quote/quote.models';
+import { PendingModelService } from '@core/quote/pending-model.service';
 import { QuoteService, UploadEvent, describeQuoteError, isModelExpired } from '@core/quote/quote.service';
 import { QuoteResultComponent, revealStep } from './quote-result/quote-result.component';
 
@@ -31,7 +32,6 @@ type UploadFormat = 'stl' | '3mf';
 type QuoteState = 'idle' | 'loading' | 'ready' | 'error';
 type UploadState = 'idle' | 'uploading' | 'done' | 'error';
 type CatalogState = 'loading' | 'ready' | 'error';
-type ModelLoadState = 'idle' | 'loading' | 'loaded' | 'error';
 /**
  * What the loading screen reports. 'uploading' shows the real transfer progress; 'slicing'
  * and 'repricing' wait for the backend with nothing to measure, the latter for a model the
@@ -141,6 +141,7 @@ const PREFERRED_QUALITY = 'medium';
 export class UploadPageComponent {
     private readonly quoteService = inject(QuoteService);
     private readonly cart = inject(CartService);
+    private readonly pendingModel = inject(PendingModelService);
     private readonly i18n = inject(I18nService);
     private readonly destroyRef = inject(DestroyRef);
     private readonly uploads = new Subject<File | null>();
@@ -436,7 +437,14 @@ export class UploadPageComponent {
         });
 
         // The catalogue is fetched in the browser only; the page is prerendered on the server.
-        afterNextRender(() => this.loadCatalog());
+        afterNextRender(() => {
+            this.loadCatalog();
+            // A model chosen on the landing page skips the drop zone.
+            const file = this.pendingModel.take();
+            if (file) {
+                this.handleFile(file);
+            }
+        });
     }
 
     /** Fetches what the backend sells right now; the retry button calls it again. */

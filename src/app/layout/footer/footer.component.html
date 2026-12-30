@@ -1,3 +1,14 @@
+@if (compact()) {
+<footer class="site-footer compact">
+    <ul>
+        <li><a routerLink="/so-funktioniert-es">{{ 'footer.howItWorks' | t }}</a></li>
+        <li><a routerLink="/ueber-uns">{{ 'footer.about' | t }}</a></li>
+        <li><a routerLink="/impressum">{{ 'footer.imprint' | t }}</a></li>
+        <li><a routerLink="/agb">{{ 'footer.terms' | t }}</a></li>
+        <li><a routerLink="/datenschutz">{{ 'footer.privacy' | t }}</a></li>
+    </ul>
+</footer>
+} @else {
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-top">
@@ -13,7 +24,7 @@
                 <h3>{{ 'footer.shop' | t }}</h3>
                 <ul>
                     <li><a routerLink="/upload">{{ 'common.uploadModel' | t }}</a></li>
-                    <li><a routerLink="/" fragment="how-it-works">{{ 'footer.howItWorks' | t }}</a></li>
+                    <li><a routerLink="/so-funktioniert-es">{{ 'footer.howItWorks' | t }}</a></li>
                     <li><a routerLink="/ueber-uns">{{ 'footer.about' | t }}</a></li>
                     <li><a routerLink="/konto/bestellungen">{{ 'common.myAccount' | t }}</a></li>
                 </ul>
@@ -43,3 +54,4 @@
         </div>
     </div>
 </footer>
+}

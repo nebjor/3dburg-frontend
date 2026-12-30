@@ -40,6 +40,15 @@ export async function settle(page) {
     await page.evaluate(() => document.fonts?.ready);
 }
 
+/** Opens the landing page and waits until its intro is over: smoke gone, all words there. */
+export async function openLanding(page) {
+    await page.goto('/');
+    await page.locator('app-smoke').waitFor({ state: 'detached' });
+    await page.waitForFunction(() =>
+        [...document.querySelectorAll('.intro')].every((el) => el.getAnimations().every((a) => a.playState === 'finished'))
+    );
+}
+
 /** Chooses the benchy model on /upload and waits for the configuration step. */
 export async function chooseModel(page) {
     await page.goto('/upload');

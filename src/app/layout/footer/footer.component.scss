@@ -10,6 +10,34 @@
     color: var(--text-200);
 }
 
+.compact {
+    margin-top: 0;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 1.5rem;
+        margin: 0;
+        padding: 0.5rem 1rem;
+        list-style: none;
+        font-size: 0.875rem;
+    }
+
+    a {
+        display: block;
+        padding: 0.3rem 0;
+        color: var(--text-300);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--accent-300);
+            text-decoration: underline;
+        }
+    }
+}
+
 .footer-inner {
     max-width: 1280px;
     margin: 0 auto;

@@ -26,4 +26,12 @@ describe('FooterComponent', () => {
         expect(element.textContent).toContain('3DBurg');
         expect(element.textContent).toContain('info@3dburg.ch');
     });
+
+    it('keeps the legal links in the slim line of the landing page', async () => {
+        fixture.componentRef.setInput('compact', true);
+        await fixture.whenStable();
+        const hrefs = [...(fixture.nativeElement as HTMLElement).querySelectorAll('a')].map((a) => a.getAttribute('href'));
+
+        expect(hrefs).toEqual(['/so-funktioniert-es', '/ueber-uns', '/impressum', '/agb', '/datenschutz']);
+    });
 });

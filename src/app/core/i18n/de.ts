@@ -77,6 +77,9 @@ export const de = {
     'meta.orderDetail.title': 'Bestellung',
     'meta.address.title': 'Lieferadresse',
     'meta.password.title': 'Konto',
+    'meta.how.title': 'So funktioniert 3D-Druck auf Bestellung',
+    'meta.how.description':
+        'Modell hochladen, Material und Qualität wählen, bestellen: In drei Schritten zum 3D-Druck aus Winterthur, geliefert in der ganzen Schweiz.',
     'meta.about.title': 'Über uns',
     'meta.about.description':
         '3D-Druck in der Schweiz: in Winterthur gedruckt, von Studenten der ZHAW lanciert. Sofortpreis aus dem Slicer, Festpreis, Versand in die ganze Schweiz.',
@@ -115,25 +118,22 @@ export const de = {
     'footer.madeIn': 'Gedruckt und versendet in der Schweiz',
 
     // Landing page
-    'landing.subtitle': '3D-Druck auf Bestellung aus Winterthur',
     'landing.titleStart': 'Dein Modell.',
     'landing.titleHighlight': 'Gedruckt.',
     'landing.titleEnd': 'Geliefert.',
-    'landing.description':
-        'Lade dein STL oder 3MF hoch, wähle Material, Farbe und Qualität und sieh den Preis sofort. Gedruckt auf Bambu Lab A1, versendet in der ganzen Schweiz.',
-    'landing.yourModel': 'Dein Modell',
-    'landing.printAlt': 'Gedruckter 3DBenchy aus blauem PLA auf der Druckplatte',
-    'landing.printedIn': 'Gedruckt in Winterthur',
-    'landing.kicker': 'In drei Schritten',
-    'landing.howTitle': 'So funktioniert es',
-    'landing.howIntro': 'Du entscheidest nur das Wesentliche: Material, Farbe, Qualität, Menge. Den Rest übernehmen wir.',
-    'landing.step1.title': 'Modell hochladen',
-    'landing.step1.text': 'Zieh dein STL- oder 3MF-Modell in den Upload und kontrolliere es direkt in der 3D-Vorschau.',
-    'landing.step2.title': 'Material und Qualität wählen',
-    'landing.step2.text':
+    'landing.hint': 'STL oder 3MF. Preis sofort, gedruckt in Winterthur.',
+    'how.printAlt': 'Gedruckter 3DBenchy aus blauem PLA auf der Druckplatte',
+    'how.printedIn': 'Gedruckt in Winterthur',
+    'how.kicker': 'In drei Schritten',
+    'how.title': 'So funktioniert es',
+    'how.intro': 'Du entscheidest nur das Wesentliche: Material, Farbe, Qualität, Menge. Den Rest übernehmen wir.',
+    'how.step1.title': 'Modell hochladen',
+    'how.step1.text': 'Zieh dein STL- oder 3MF-Modell in den Upload und kontrolliere es direkt in der 3D-Vorschau.',
+    'how.step2.title': 'Material und Qualität wählen',
+    'how.step2.text':
         'Wähle Material, Farbe und Qualitätsstufe passend zu Funktion, Optik und Budget. Der Preis folgt sofort.',
-    'landing.step3.title': 'Bestellen und abwarten',
-    'landing.step3.text':
+    'how.step3.title': 'Bestellen und abwarten',
+    'how.step3.text':
         'Nach deiner Zahlung prüfen wir das Modell, drucken es und schicken es dir mit der Post. Die Lieferzeit siehst du schon beim Preis.',
 
     // About page
